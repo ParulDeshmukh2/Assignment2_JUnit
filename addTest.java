@@ -1,6 +1,9 @@
 package Assignment2_JUnit;
 import java.beans.Transient;
 import org.junit.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.RepeatedTest;
 
 public class addTest
 {
@@ -20,5 +23,23 @@ public class addTest
         Assert.assertSame(add_var.addnumbers(5, 5), add_var.addnumbers(8, 2));
         Assert.assertNotSame(add_var.addnumbers(11, 5), add_var.addnumbers(8, 3));
         Assert.assertArrayEquals(new int[]{1, 2, 3}, new int[]{1, 2, 3});
+    }
+
+    @BeforeEach
+    public void beforeEachTest()
+    {
+        System.out.println("Before Each Test");
+    }
+
+    @AfterEach
+    public void afterEachTest()
+    {
+        System.out.println("After Each Test");
+    }
+
+    @RepeatedTest(3)
+    public void repeatedTest()
+    {
+        System.out.println("Repeated Test");    
     }
 }
